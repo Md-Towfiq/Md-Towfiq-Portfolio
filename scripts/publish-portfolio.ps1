@@ -182,7 +182,25 @@ if (-not $repo) {
     Write-Host "      Found existing repository ($RepoUrl, branch: $DefaultBranch)" -ForegroundColor Green
 }
 
-Write-Host "[3/4] Uploading $($Files.Count) portfolio files in one atomic commit..." -ForegroundColor Cyan
+Write-Host "[3/4] Configuring GitHub Pages (GitHub Actions workflow)..." -ForegroundColor Cyan
+try {
+    $null = Invoke-GitHubApi -Method "POST" -Endpoint "/repos/$Owner/$RepoName/pages" -Body @{
+        build_type = "workflow"
+    }
+    Write-Host "      GitHub Pages enabled (GitHub Actions workflow)!" -ForegroundColor Green
+} catch {
+    try {
+        $null = Invoke-GitHubApi -Method "PUT" -Endpoint "/repos/$Owner/$RepoName/pages" -Body @{
+            build_type = "workflow"
+        }
+        Write-Host "      GitHub Pages configured (GitHub Actions workflow)!" -ForegroundColor Green
+    } catch {
+        Write-Host "      Note: Auto-enable returned: $($_.Exception.Message)" -ForegroundColor Yellow
+        Write-Host "      Enable in 1 click at: $RepoUrl/settings/pages -> Source: GitHub Actions" -ForegroundColor Yellow
+    }
+}
+
+Write-Host "[4/4] Uploading $($Files.Count) portfolio files in one atomic commit..." -ForegroundColor Cyan
 $ref = Invoke-GitHubApi -Method "GET" -Endpoint "/repos/$Owner/$RepoName/git/ref/heads/$DefaultBranch" -AllowNotFound
 if (-not $ref) {
     $initBytes = [System.Text.Encoding]::UTF8.GetBytes("# $RepoName`n")
@@ -197,7 +215,6 @@ if (-not $ref) {
 
 $parentCommitSha = $ref.object.sha
 $parentCommit = Invoke-GitHubApi -Method "GET" -Endpoint "/repos/$Owner/$RepoName/git/commits/$parentCommitSha"
-$baseTreeSha = $parentCommit.tree.sha
 
 $treeItems = New-Object System.Collections.Generic.List[object]
 $idx = 0
@@ -232,24 +249,6 @@ $null = Invoke-GitHubApi -Method "PATCH" -Endpoint "/repos/$Owner/$RepoName/git/
     force = $false
 }
 Write-Host "      Pushed cleanly! Commit SHA: $($newCommit.sha.Substring(0, 8))" -ForegroundColor Green
-
-Write-Host "[4/4] Enabling GitHub Pages..." -ForegroundColor Cyan
-try {
-    $null = Invoke-GitHubApi -Method "POST" -Endpoint "/repos/$Owner/$RepoName/pages" -Body @{
-        build_type = "workflow"
-    }
-    Write-Host "      GitHub Pages enabled (GitHub Actions workflow)!" -ForegroundColor Green
-} catch {
-    try {
-        $null = Invoke-GitHubApi -Method "PUT" -Endpoint "/repos/$Owner/$RepoName/pages" -Body @{
-            build_type = "workflow"
-        }
-        Write-Host "      GitHub Pages configured (GitHub Actions workflow)!" -ForegroundColor Green
-    } catch {
-        Write-Host "      Note: Auto-enable returned: $($_.Exception.Message)" -ForegroundColor Yellow
-        Write-Host "      Enable in 1 click at: $RepoUrl/settings/pages -> Source: GitHub Actions" -ForegroundColor Yellow
-    }
-}
 
 Write-Host ""
 Write-Host "=======================================================================" -ForegroundColor Green
