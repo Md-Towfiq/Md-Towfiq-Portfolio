@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="topo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Towfiq — Geospatial Engineer | Enterprise Cloud GIS &amp; GeoAI</title>
+  <meta name="description" content="Portfolio of Md Towfiq — Geospatial Engineer &amp; GIS Platform Specialist (Cognizant, ex-Esri India). ArcGIS Enterprise, Azure Cloud, Python/ArcPy, GeoAI, Remote Sensing &amp; 2x IIT Bombay Mapathon Champion." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="icon" type="image/png" href="assets/images/avatar-mascot.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       DEVELOPERFOLIO-INSPIRED CLOUD GIS SPLASH PAGE LOADER
+       ====================================================================== -->
+  <div class="splash-screen" id="splash-screen" role="status" aria-label="Loading Cloud GIS Portfolio">
+    <div class="splash-inner">
+      <div class="cloud-gis-scene" aria-hidden="true">
+        <svg viewBox="0 0 220 185" fill="none" class="cloud-gis-svg">
+          <defs>
+            <linearGradient id="cloudGrad" x1="30" y1="18" x2="190" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#00e5a0"/>
+            </linearGradient>
+            <linearGradient id="earthGrad" x1="74" y1="106" x2="146" y2="174" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Floating Cloud GIS Cluster -->
+          <g class="cg-cloud-float">
+            <path d="M68 78H154C168.5 78 180 66.5 180 52C180 38.6 170 27.6 157 26.2C152 13 139.2 4 124 4C106 4 91.2 17.5 89 35C86.2 33.8 83 33 79.5 33C65.5 33 54 44.5 54 58.5C54 69.4 60.4 78 68 78Z" fill="url(#cloudGrad)" fill-opacity="0.18" stroke="url(#cloudGrad)" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Cloud Server Nodes -->
+            <rect x="86" y="42" width="48" height="10" rx="5" fill="#0b2236" stroke="#38bdf8" stroke-width="1.6"/>
+            <circle cx="94" cy="47" r="2.2" fill="#00e5a0" class="cg-blink-1"/>
+            <circle cx="102" cy="47" r="2.2" fill="#38bdf8" class="cg-blink-2"/>
+            <rect x="110" y="45.5" width="18" height="3" rx="1.5" fill="#38bdf8" opacity="0.6"/>
+
+            <rect x="86" y="57" width="48" height="10" rx="5" fill="#0b2236" stroke="#00e5a0" stroke-width="1.6"/>
+            <circle cx="94" cy="62" r="2.2" fill="#38bdf8" class="cg-blink-2"/>
+            <circle cx="102" cy="62" r="2.2" fill="#00e5a0" class="cg-blink-1"/>
+            <rect x="110" y="60.5" width="18" height="3" rx="1.5" fill="#00e5a0" opacity="0.6"/>
+          </g>
+
+          <!-- Animated Spatial Data Streams (Cloud <-> Earth) -->
+          <path d="M96 80V108" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 5" class="cg-stream-down"/>
+          <path d="M110 80V106" stroke="#00e5a0" stroke-width="2.2" stroke-dasharray="4 5" class="cg-stream-up"/>
+          <path d="M124 80V108" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 5" class="cg-stream-down"/>
+
+          <!-- Rotating Wireframe Globe + Satellite Orbit -->
+          <g class="cg-globe-group">
+            <circle cx="110" cy="142" r="32" fill="url(#earthGrad)" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2.4"/>
+            <ellipse cx="110" cy="142" rx="14" ry="32" stroke="#00e5a0" stroke-width="1.6" opacity="0.85"/>
+            <path d="M78 142H142M84 126H136M84 158H136" stroke="#38bdf8" stroke-width="1.5" opacity="0.7"/>
+            <!-- Orbit Ring & Satellite Dot -->
+            <ellipse cx="110" cy="142" rx="48" ry="15" transform="rotate(-16 110 142)" stroke="#00e5a0" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <g class="cg-sat-orbit">
+              <circle cx="155" cy="130" r="4.5" fill="#00e5a0"/>
+              <circle cx="155" cy="130" r="8" fill="#00e5a0" fill-opacity="0.25"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- DeveloperFolio Signature Logo -->
+      <div class="splash-signature">
+        <span class="splash-bracket">&lt;</span>
+        <span class="splash-name">Md Towfiq</span>
+        <span class="splash-bracket">/&gt;</span>
+      </div>
+
+      <div class="splash-sub">Cloud GIS &amp; Geospatial Engineering</div>
+      <div class="splash-progress-track">
+        <div class="splash-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bathymetry Background Layer (User Uploaded Central Indian Ridge Map) -->
+  <div class="bg-bathymetry" aria-hidden="true"></div>
+  <div class="bg-bathymetry-veil" aria-hidden="true"></div>
+
+  <!-- Google Antigravity Mouse + Scroll Magnetic Particle Field Canvas -->
+  <canvas id="antigravity-canvas" class="antigravity-canvas" aria-hidden="true"></canvas>
+
+  <!-- 3-Layer Staggered Page Transition Curtain -->
+  <div class="page-curtain-wrap" id="page-curtain" aria-hidden="true">
+    <div class="curtain-layer curtain-1"></div>
+    <div class="curtain-layer curtain-2"></div>
+    <div class="curtain-layer curtain-3"></div>
+  </div>
+
+  <!-- Spinning Circular "Hire Me" GIS Badge -->
+  <div class="hire-badge-dock" id="hire-badge-dock">
+    <svg class="hire-spinner-svg" viewBox="0 0 180 180" aria-hidden="true">
+      <defs>
+        <path id="hireCirclePath" d="M 90, 90 m -66, 0 a 66,66 0 1,1 132,0 a 66,66 0 1,1 -132,0" />
+      </defs>
+      <text class="hire-spinner-text">
+        <textPath href="#hireCirclePath" startOffset="0%">
+          GEOSPATIAL ENGINEER &bull; CLOUD GIS &bull; GEOAI &bull;
+        </textPath>
+      </text>
+    </svg>
+    <button class="hire-center-btn" id="hire-center-btn" title="Contact Md Towfiq">
+      Hire Me
+    </button>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <button class="brand-btn" data-route="home" aria-label="Go to Home">
+        <img src="assets/images/avatar-mascot.png" alt="Md Towfiq" class="brand-avatar" />
+        <span class="brand-meta">
+          <span class="brand-title">Md Towfiq</span>
+          <span class="brand-sub">Geospatial Engineer</span>
+        </span>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><button class="nav-link active" data-route="home">Home<span class="nav-underline"></span></button></li>
+          <li><button class="nav-link" data-route="journey">Journey<span class="nav-underline"></span></button></li>
+          <li><button class="nav-link" data-route="works">My Works<span class="nav-underline"></span></button></li>
+          <li><button class="nav-link" data-route="certifications">Certifications<span class="nav-underline"></span></button></li>
+          <li><button class="nav-link" data-route="publications">Publications<span class="nav-underline"></span></button></li>
+          <li><button class="nav-link" data-route="geopassion">GeoPassion<span class="nav-underline"></span></button></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="basemap-toggle" class="basemap-toggle" title="Switch Ocean Light / Dark Mode">
+          <span id="basemap-icon">&#127754;</span>
+          <span id="basemap-label">Ocean</span>
+        </button>
+        <button class="btn-contact-nav" id="nav-contact-btn">Contact Me</button>
+        <button class="nav-hamburger" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <button class="nav-link active" data-route="home">Home</button>
+        <button class="nav-link" data-route="journey">Journey</button>
+        <button class="nav-link" data-route="works">My Works</button>
+        <button class="nav-link" data-route="certifications">Certifications</button>
+        <button class="nav-link" data-route="publications">Publications</button>
+        <button class="nav-link" data-route="geopassion">GeoPassion</button>
+        <button class="btn-contact-nav" style="margin-top:8px;width:100%;" id="mobile-contact-btn">Contact Me</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         VIEW 1: HOME (Clean Separate Sections — Zero Duplicate Projects!)
+         ==================================================================== -->
+    <section id="view-home" class="view-panel active">
+      <div class="container">
+        <!-- Section 1: Hero -->
+        <div class="hero-section">
+          <div class="hero-grid">
+            <div class="hero-copy hero-card">
+              <div class="code-greeting" aria-live="polite">
+                <span id="typing-text">arcpy.env.workspace = "Earth"</span><span class="code-cursor"></span>
+              </div>
+
+              <h1 class="hero-title animated-heading" data-anim-text="I'm Md Towfiq.">I'm Md Towfiq<span class="accent-dot">.</span></h1>
+
+              <p class="hero-subtitle-line">Geospatial Engineer &middot; ArcGIS Enterprise &middot; Azure &amp; Gemini Certified</p>
+
+              <p class="hero-bio" id="hero-bio-text"></p>
+              <div class="hero-passions" id="hero-passions"></div>
+
+              <div class="hero-actions-row">
+                <div class="social-btn-group">
+                  <a class="social-square" href="https://www.linkedin.com/in/mdtowfiq" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                  </a>
+                  <a class="social-square" href="https://github.com/Md-Towfiq" target="_blank" rel="noopener noreferrer" title="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+                  </a>
+                  <a class="social-square" href="https://storymaps.arcgis.com/stories/b17f019cd80e4ed5aed0552e0811b811" target="_blank" rel="noopener noreferrer" title="ArcGIS StoryMap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+                  </a>
+                  <a class="social-square" href="mailto:mdtowfiq010@gmail.com" title="Email Md Towfiq">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                  </a>
+                </div>
+
+                <a class="btn-primary-gis" href="assets/Md_Towfiq_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Resume PDF
+                </a>
+
+                <button class="btn-secondary-gis" data-route="works">
+                  View My Works &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-visual-wrap reveal-item">
+              <div class="portrait-frame">
+                <img src="assets/images/towfiq-portrait.jpg" alt="Md Towfiq Portrait" class="portrait-img" />
+                <div class="portrait-caption">
+                  <span>Kolkata, India</span>
+                  <span class="mono" id="live-coords">22.5726&deg;N, 88.3639&deg;E</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Key Highlights -->
+        <div class="metrics-section reveal-item">
+          <div class="metrics-grid" id="metrics-grid"></div>
+        </div>
+
+        <!-- Section 3: Unified Geospatial Ecosystem (Planetary Orbit Default + Switch to Wave Tools) -->
+        <section class="home-band reveal-item" style="padding-bottom: 72px;">
+          <div class="band-heading-row">
+            <div>
+              <h2 class="band-title">Geospatial Ecosystem</h2>
+              <p class="band-subtitle" id="orbit-active-label">Hover any orbiting icon to view details or click the GIS core to boost.</p>
+            </div>
+
+            <div class="eco-controls">
+              <div class="eco-mode-switch" role="tablist" aria-label="Ecosystem animation mode">
+                <button class="eco-mode-btn active" id="eco-btn-orbit" data-eco-mode="orbit" role="tab" aria-selected="true" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="19.5" cy="7.5" r="2" fill="currentColor" stroke="none"/></svg>
+                  Planetary Orbit
+                </button>
+                <button class="eco-mode-btn" id="eco-btn-wave" data-eco-mode="wave" role="tab" aria-selected="false" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12c2.5-5 5.5-5 8 0s5.5 5 8 0 2.5-5 4 0"/></svg>
+                  Wave Tools
+                </button>
+              </div>
+              <button class="orbit-pause-btn" id="orbit-pause-btn" type="button">Pause Motion</button>
+            </div>
+          </div>
+
+          <div class="eco-stage-shell">
+            <!-- Default View: 4-Ring Planetary Motion Orbital Radar -->
+            <div class="eco-panel active" id="eco-panel-orbit" role="tabpanel" aria-labelledby="eco-btn-orbit">
+              <div class="skills-orbit-stage" id="skills-orbit-stage">
+                <div class="orbit-ring orbit-ring-1"></div>
+                <div class="orbit-ring orbit-ring-2"></div>
+                <div class="orbit-ring orbit-ring-3"></div>
+                <div class="orbit-ring orbit-ring-4"></div>
+                <div class="orbit-core" id="orbit-core-btn" title="Click for orbital boost">
+                  <span>GIS</span>
+                </div>
+                <div id="orbit-nodes"></div>
+              </div>
+            </div>
+
+            <!-- Alternate View: App Stack Wave Swirl Animation -->
+            <div class="eco-panel" id="eco-panel-wave" role="tabpanel" aria-labelledby="eco-btn-wave" hidden>
+              <div class="wave-swirl-stage" id="wave-swirl-stage">
+                <svg class="wave-guide-svg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="wave-guide-path wave-guide-1" d="M0,130 C150,45 300,215 450,130 C600,45 750,215 900,130 C1050,45 1125,180 1200,130" />
+                  <path class="wave-guide-path wave-guide-2" d="M0,148 C180,220 360,55 540,148 C720,220 900,55 1080,148 C1140,175 1170,135 1200,148" />
+                </svg>
+                <div class="wave-swirl-track" id="wave-swirl-track"></div>
+                <div class="wave-spotlight-bar" id="wave-spotlight-bar">
+                  <span class="wave-spot-dot"></span>
+                  <span id="wave-spotlight-text">Move cursor or scroll across the wave to interact with 15 geospatial technologies</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: JOURNEY (3D Scene Viewer + Category Image Popups + Timeline)
+         ==================================================================== -->
+    <section id="view-journey" class="view-panel">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title animated-heading" data-anim-text="Spatial Journey">Spatial Journey</h1>
+          <p class="page-subtitle">Interactive 3D Scene Viewer tour across career milestones, research fellowships, and academic foundations.</p>
+          <div class="centered-filters" id="journey-filters">
+            <button class="filter-pill active" data-jfilter="all">
+              <span class="cat-dot cat-dot-all"></span> All Stops (9)
+            </button>
+            <button class="filter-pill" data-jfilter="experience">
+              <span class="cat-dot cat-dot-experience"></span> Experience (3)
+            </button>
+            <button class="filter-pill" data-jfilter="research">
+              <span class="cat-dot cat-dot-research"></span> Research (3)
+            </button>
+            <button class="filter-pill" data-jfilter="education">
+              <span class="cat-dot cat-dot-education"></span> Education (3)
+            </button>
+          </div>
+        </div>
+
+        <div class="journey-map-shell scene-viewer-shell reveal-item">
+          <!-- Top Scene Viewer Toolbar -->
+          <div class="map-toolbar scene-toolbar">
+            <div class="scene-toolbar-left">
+              <span class="scene-live-pill">
+                <span class="scene-live-dot"></span>
+                <span id="scene-engine-label">3D Scene Viewer</span>
+              </span>
+              <span class="scene-active-caption" id="scene-active-caption">Select any slide or pin to fly</span>
+            </div>
+
+            <div class="scene-toolbar-right">
+              <div class="map-basemap-pills" id="map-basemap-pills">
+                <button class="map-layer-btn active" data-esri-layer="imagery" type="button">Satellite 3D</button>
+                <button class="map-layer-btn" data-esri-layer="topo" type="button">Esri Topo</button>
+                <button class="map-layer-btn" data-esri-layer="dark" type="button">Dark Gray</button>
+              </div>
+              <button class="scene-mode-pill active" id="scene-tilt-btn" type="button" title="Toggle 3D Tilted Scene / 2D Top-Down">
+                3D Tilt
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Interactive Scene Stage -->
+          <div class="scene-viewport-wrap">
+            <div id="journey-map" aria-label="Interactive 3D Geospatial Scene Viewer"></div>
+
+            <!-- Floating Camera Telemetry HUD (Top-Left) -->
+            <div class="scene-telemetry-hud" id="scene-telemetry-hud" aria-live="polite">
+              <div class="tele-item"><span>LAT / LON</span><strong id="tele-coords">23.60°N, 76.50°E</strong></div>
+              <div class="tele-sep"></div>
+              <div class="tele-item"><span>TILT</span><strong id="tele-pitch">54°</strong></div>
+              <div class="tele-sep"></div>
+              <div class="tele-item"><span>HEADING</span><strong id="tele-bearing">-12°</strong></div>
+              <div class="tele-sep"></div>
+              <div class="tele-item"><span>ALTITUDE</span><strong id="tele-alt">2,850 km</strong></div>
+            </div>
+
+            <!-- Floating Scene Navigation Widget (Top-Right, ArcGIS Scene Viewer Style) -->
+            <div class="scene-nav-widget" aria-label="3D Scene Camera Controls">
+              <button class="scene-widget-btn" id="scene-compass-btn" type="button" title="Reset North & Tilt">
+                <svg id="scene-compass-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <polygon points="12,3 15.5,12 12,10.5 8.5,12" fill="#ef4444"/>
+                  <polygon points="12,21 15.5,12 12,13.5 8.5,12" fill="#cbd5e1"/>
+                </svg>
+              </button>
+              <button class="scene-widget-btn" id="scene-zoom-in" type="button" title="Zoom In">+</button>
+              <button class="scene-widget-btn" id="scene-zoom-out" type="button" title="Zoom Out">&minus;</button>
+              <button class="scene-widget-btn" id="scene-overview-btn" type="button" title="Globe Overview">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                  <line x1="3" y1="12" x2="21" y2="12"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Flight Status Toast inside Scene -->
+            <div class="scene-flight-banner" id="scene-flight-banner" aria-live="polite">
+              <span class="flight-beacon-dot"></span>
+              <span id="scene-flight-text">Flying to destination...</span>
+            </div>
+
+            <!-- Bottom Scene Viewer Slides & Guided 3D Tour Dock -->
+            <div class="scene-slides-dock">
+              <div class="scene-tour-controls">
+                <button class="scene-tour-btn" id="scene-tour-play" type="button" title="Start automated 3D Scene fly-through">
+                  <span id="scene-tour-icon">&#9654;</span>
+                  <span id="scene-tour-label">Play 3D Tour</span>
+                </button>
+                <div class="scene-step-group">
+                  <button class="scene-step-btn" id="scene-prev-btn" type="button" aria-label="Previous stop">&#8249;</button>
+                  <span class="scene-step-counter" id="scene-step-counter">1 / 9</span>
+                  <button class="scene-step-btn" id="scene-next-btn" type="button" aria-label="Next stop">&#8250;</button>
+                </div>
+              </div>
+              <div class="scene-slides-strip" id="scene-slides-strip" role="listbox" aria-label="Journey Scene Slides"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-timeline-wrap" id="scroll-timeline-wrap">
+          <div class="timeline-rail-bg">
+            <div class="timeline-rail-fill" id="timeline-rail-fill"></div>
+          </div>
+          <div class="journey-timeline-spine" id="journey-timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: MY WORKS (Single home for all Engineering & Research Projects)
+         ==================================================================== -->
+    <section id="view-works" class="view-panel">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title animated-heading" data-anim-text="My Works">My Works</h1>
+          <p class="page-subtitle">Enterprise GIS platforms, DevOps tools, and remote sensing research projects.</p>
+          <div class="centered-filters" id="works-filters">
+            <button class="filter-pill active" data-wfilter="all">All Projects</button>
+            <button class="filter-pill" data-wfilter="enterprise">Enterprise GIS</button>
+            <button class="filter-pill" data-wfilter="devops">DevOps &amp; Tools</button>
+            <button class="filter-pill" data-wfilter="geoai">GeoAI &amp; Remote Sensing</button>
+          </div>
+        </div>
+        <div class="works-grid" id="works-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: CERTIFICATIONS
+         ==================================================================== -->
+    <section id="view-certifications" class="view-panel">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title animated-heading" data-anim-text="Certifications & Honors">Certifications &amp; Honors</h1>
+          <p class="page-subtitle">Cloud, geospatial, and AI credentials alongside national mapathon honors. Click any card to inspect details.</p>
+          <div class="centered-filters" id="certs-filters">
+            <button class="filter-pill active" data-cfilter="all">All</button>
+            <button class="filter-pill" data-cfilter="cloud">Cloud &amp; AI</button>
+            <button class="filter-pill" data-cfilter="geospatial">Geospatial &amp; Python</button>
+            <button class="filter-pill" data-cfilter="awards">Awards</button>
+          </div>
+        </div>
+        <div class="certs-grid" id="certs-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: PUBLICATIONS (Strictly Academic Publications — Zero Duplication!)
+         ==================================================================== -->
+    <section id="view-publications" class="view-panel">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title animated-heading" data-anim-text="Publications">Publications</h1>
+          <p class="page-subtitle">Peer-reviewed research in geospatial artificial intelligence and seismic disaster resilience.</p>
+        </div>
+        <div id="publications-spotlight" style="padding-bottom: 72px;"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 6: GEOPASSION (Strictly StoryMaps & Cartographic Essays!)
+         ==================================================================== -->
+    <section id="view-geopassion" class="view-panel">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title animated-heading" data-anim-text="GeoPassion">GeoPassion</h1>
+          <p class="page-subtitle">Cartographic storytelling, ArcGIS StoryMaps, and geographic essays.</p>
+        </div>
+        <div class="geopassion-grid" id="geopassion-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><button data-route="home">Home</button></li>
+            <li><button data-route="journey">Journey</button></li>
+            <li><button data-route="works">My Works</button></li>
+            <li><button data-route="certifications">Certifications</button></li>
+            <li><button data-route="publications">Publications</button></li>
+            <li><button data-route="geopassion">GeoPassion</button></li>
+            <li><a href="assets/Md_Towfiq_Resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume PDF &#8599;</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact</h3>
+          <div class="footer-socials">
+            <a class="footer-social-btn" href="https://www.linkedin.com/in/mdtowfiq" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://github.com/Md-Towfiq" target="_blank" rel="noopener noreferrer" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://storymaps.arcgis.com/stories/b17f019cd80e4ed5aed0552e0811b811" target="_blank" rel="noopener noreferrer" title="ArcGIS StoryMap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+            </a>
+            <a class="footer-social-btn" href="https://sites.google.com/view/md-towfiq" target="_blank" rel="noopener noreferrer" title="Google Site">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </a>
+          </div>
+
+          <div class="contact-line">
+            <a href="mailto:mdtowfiq010@gmail.com">mdtowfiq010@gmail.com</a>
+            <button class="copy-chip" id="copy-email-btn">Copy</button>
+          </div>
+          <div class="contact-line"><a href="tel:+919382022828">+91 93820 22828</a></div>
+          <div class="contact-line" style="color:#94a3b8;">Kolkata, India</div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Collaborate</h3>
+          <p style="font-size:0.9rem;color:#94a3b8;margin-bottom:16px;">
+            Open to discussing ArcGIS Enterprise cloud architecture, GeoAI &amp; Remote Sensing research, Python automation, or geospatial consulting.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+            <a class="btn-contact-nav" href="https://docs.google.com/forms/d/e/1FAIpQLSdF1b96CxqZu12G4D1aChGwG43LFlLomk076LdGrCIw3ocEhw/viewform" target="_blank" rel="noopener noreferrer" style="display:inline-block;">
+              Contact Form &#8599;
+            </a>
+            <a class="basemap-toggle" href="https://drive.google.com/file/d/182UH0FMJXy2sH1TUrVok7wzHjUKHDChs/view" target="_blank" rel="noopener noreferrer" style="padding:9px 14px;border-radius:10px;">
+              Drive Resume &#8599;
+            </a>
+          </div>
+          <div style="font-size:0.78rem;color:#64748b;">
+            Languages: English &middot; Bengali &middot; Hindi &middot; Arabic
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Md Towfiq</span>
+        <span>Geospatial Engineering &amp; Cloud GIS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <img id="modal-cover" class="modal-cover" src="" alt="" />
+      <div class="modal-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <span id="modal-sub" style="font-size:0.84rem;color:var(--accent-azure);font-weight:600;"></span>
+          <span id="modal-status" class="status-pill" style="position:static;"></span>
+        </div>
+        <h2 id="modal-title" style="font-size:1.6rem;font-weight:800;margin-bottom:10px;"></h2>
+        <p id="modal-desc" style="color:var(--text-secondary);font-size:0.95rem;"></p>
+        <div class="modal-impact-box" id="modal-impact"></div>
+        <div class="work-tags" id="modal-tech" style="margin-bottom:20px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;" id="modal-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
