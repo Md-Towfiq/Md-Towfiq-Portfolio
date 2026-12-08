@@ -564,10 +564,7 @@ window.PORTFOLIO_DATA = {
       abstract: "Combines Multi-Criteria Decision Analysis (MCDA), machine learning classifiers, and multi-source geospatial variables (tectonic fault density, slope, elevation DEM, geomorphology, drainage, and seismic catalog records) to delineate high-precision earthquake potential zones across the seismically active Sikkim Eastern Himalaya — equipping planners with actionable disaster-risk reduction intelligence.",
       pipeline: ["DEM & Fault Tectonics", "Spatial Feature Engineering", "MCDA + ML Classification", "Vulnerability Zonation Map"],
       bibtex: `@incollection{towfiq2026sikkim,\n  title={Identification of Earthquake Potential Zone for Reducing Vulnerability in Sikkim (Eastern Himalaya) Using Machine Learning and Geospatial Techniques},\n  author={Towfiq, Md},\n  booktitle={Geospatial AI for Disaster Risk Assessment and Resilience},\n  publisher={Taylor \\& Francis},\n  year={2026}\n}`,
-      links: [
-        { label: "View Research Draft PDF ↗", url: "https://drive.google.com/file/d/1z5OHotXgWXNTZOBpSfjfM_H85t273kzN/view" },
-        { label: "Spatial Modeling Report ↗", url: "https://drive.google.com/file/d/1QGkVwH2--6pvVh71tzh9DWlQ6hXv0NU1/view" }
-      ]
+      links: []
     }
   ],
 

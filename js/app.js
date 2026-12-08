@@ -1723,8 +1723,8 @@
               ${pub.pipeline.map((step, idx) => `<div class="pipeline-step"><span>Step ${idx + 1}</span>${step}</div>`).join("")}
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              ${pub.links.map((l, lIdx) => `<a class="${lIdx === 0 ? "btn-primary-gis" : "btn-secondary-gis"}" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join("")}
-              <button class="btn-secondary-gis copy-bibtex-btn" data-pub-idx="${i}">Copy BibTeX</button>
+              ${(pub.links || []).map((l, lIdx) => `<a class="${lIdx === 0 ? "btn-primary-gis" : "btn-secondary-gis"}" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join("")}
+              <button class="${(pub.links && pub.links.length) ? "btn-secondary-gis" : "btn-primary-gis"} copy-bibtex-btn" data-pub-idx="${i}">Copy BibTeX</button>
             </div>
           </div>
         </div>
